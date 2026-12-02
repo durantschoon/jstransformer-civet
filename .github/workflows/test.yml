@@ -1,0 +1,36 @@
+# Runs the repo's two gates (npm test, package contents) on every Node
+# version the engines field claims (>=18). See docs/stages/README.md, "Gates".
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      # Node 18's bundled npm 10.2.3 fails test/by-name.js's install step with
+      # ETARGET (measured on this repo); README.md "Testing" asks for npm >= 10.8.
+      - name: Upgrade npm to 10.x on Node 18
+        if: matrix.node == 18
+        run: npm install -g npm@10
+      - run: npm ci
+      - run: npm test
+      # Gate 2: the tarball holds exactly LICENSE, README.md, index.js, package.json.
+      - name: Package contains exactly four files
+        run: >-
+          npm pack --dry-run --json | node -e 'const f = JSON.parse(require("fs").readFileSync(0, "utf8"))[0].files.map((e) => e.path); console.log(f.join("\n")); if (f.length !== 4) { console.error("expected 4 files, got " + f.length); process.exit(1); }'

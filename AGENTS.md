@@ -14,7 +14,9 @@ Pug. Small on purpose; keep it that way.
   changed syntax between minors.
 - Gates: `npm test` (11 assertions: `test/transformer.js`, `test/pug.js`,
   `test/by-name.js`). Run it before every commit. `test/by-name.js` needs
-  `pug` and `@danielx/civet` in the npm cache or network access.
+  `pug` and `@danielx/civet` in the npm cache or network access. The same
+  gates run in GitHub Actions on Node 18, 20 and 22 via
+  `.github/workflows/test.yml`.
 - Known limit, now closed: Pug's by-name resolution (`jstransformer-civet`
   looked up from inside `pug-filters`) is covered by `test/by-name.js`, which
   `npm pack`s this repo into a temp dir, installs it with Pug and Civet, and
