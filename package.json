@@ -7,7 +7,7 @@
     "index.js"
   ],
   "scripts": {
-    "test": "node test/transformer.js && node test/pug.js"
+    "test": "node test/transformer.js && node test/pug.js && node test/by-name.js"
   },
   "keywords": [
     "jstransformer",

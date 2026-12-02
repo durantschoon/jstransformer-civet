@@ -68,11 +68,17 @@ npm test
 ```
 
 `test/transformer.js` exercises the transformer through the jstransformer
-wrapper; `test/pug.js` renders `:civet` blocks inside a Pug template. Pug's
-resolution of the filter by package name (`require('jstransformer-civet')`
-from inside `pug-filters`) cannot be tested from inside this repo, so it was
-checked in a separate consumer directory with Civet 0.11.17, Pug 3.0.4 and
-Node 26. If you develop against a local checkout with `npm install ../jstransformer-civet`,
+wrapper; `test/pug.js` renders `:civet` blocks inside a Pug template, handing
+Pug the filter through its `filters` option. `test/by-name.js` checks the way
+real users hit the package: Pug resolving the filter by package name
+(`jstransformer-civet`, looked up from inside `pug-filters`). It runs
+`npm pack` on this repo, installs the tarball plus the same `pug` and
+`@danielx/civet` versions this repo uses into a fresh temp directory, renders
+a `:civet` template there with that directory's Pug and no `filters` option,
+and asserts the output and that `jstransformer-civet` resolved inside the temp
+directory's `node_modules`. It runs as part of `npm test` (or alone with
+`node test/by-name.js`, about a second with a warm cache) and needs those two
+packages in the npm cache or network access. If you develop against a local checkout with `npm install ../jstransformer-civet`,
 note that Node resolves the peer dependency from the package's real path, so
 run `npm install` in this repo first.
 

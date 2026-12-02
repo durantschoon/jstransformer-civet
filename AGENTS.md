@@ -12,12 +12,13 @@ Pug. Small on purpose; keep it that way.
 - `@danielx/civet` is a **peer** dependency. Do not move it to `dependencies`;
   the user of the package chooses the Civet version. Civet is pre-1.0 and has
   changed syntax between minors.
-- Gates: `npm test` (7 assertions: `test/transformer.js`, `test/pug.js`).
-  Run it before every commit.
-- Known limit: Pug's by-name resolution (`require('jstransformer-civet')` from
-  inside `pug-filters`) cannot be tested from inside this repo. It was proven
-  in a separate consumer directory (Civet 0.11.17, Pug 3.0.4, Node 26). A test
-  that does `npm pack` into a temp dir and installs it would close this gap.
+- Gates: `npm test` (11 assertions: `test/transformer.js`, `test/pug.js`,
+  `test/by-name.js`). Run it before every commit. `test/by-name.js` needs
+  `pug` and `@danielx/civet` in the npm cache or network access.
+- Known limit, now closed: Pug's by-name resolution (`jstransformer-civet`
+  looked up from inside `pug-filters`) is covered by `test/by-name.js`, which
+  `npm pack`s this repo into a temp dir, installs it with Pug and Civet, and
+  renders a `:civet` template there with no `filters` option.
 
 ## Rules
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
