@@ -9,22 +9,26 @@ State as of 2026-12-02(W). Read `AGENTS.md` first.
   a warm npm cache). Prompt and report in `docs/stages/`. Verified on Node 26,
   20 and 18; on Node 18 only with npm >= 10.8 (the bundled npm 10.2.3 fails
   to resolve a transitive Babel package even online with a fresh cache).
-- `package.json` names `https://github.com/durantschoon/jstransformer-civet`
-  as the repository. **That repo does not exist yet.**
+- Stage 02 (2026-12-02): `.github/workflows/test.yml` runs `npm test` and a
+  package-contents check on Node 18, 20 and 22. First run green on all three
+  (run 46933690972); Node 18 passes because the workflow upgrades npm to 10.x.
+- GitHub repo `durantschoon/jstransformer-civet` created **private** on
+  2026-12-02 and `main` pushed. `package.json` already names it.
 
 ## Next, in order; each needs Durant's go-ahead where marked
-1. **CI (optional).** A GitHub Actions workflow running `npm test` on Node 18,
-   20 and 22. Only useful once the repo is on GitHub.
-2. **Create the GitHub repo and push** (Durant):
-   `gh repo create durantschoon/jstransformer-civet --public --source . --push`.
-3. **Publish 0.1.0 to npm** (Durant): `npm publish` after `npm pack --dry-run`
+1. **Make the repo public** (Durant): `gh repo edit --visibility public`.
+   Do this before publishing, since the npm page links to the repo.
+2. **Publish 0.1.0 to npm** (Durant): `npm publish` after `npm pack --dry-run`
    shows only `index.js`, `package.json`, `README.md`, `LICENSE`.
-4. **Ask Civet to list it** under integrations in its README
+3. **Ask Civet to list it** under integrations in its README
    (https://github.com/DanielXMoore/Civet), next to the Gulp and Jest entries.
    A one-paragraph PR. Optional later: offer transfer to the `jstransformers`
    GitHub organisation.
 
 ## Open questions
+- `actions/checkout` and `actions/setup-node` were bumped to `@v5` (Node 24
+  runtime) right after stage 02 because the v4 run warned that Node 20 is
+  deprecated. If the next CI run is red for that reason, revert to `@v4`.
 - `npm test` now needs the npm cache or network (for `test/by-name.js`). If
   an offline run of the unit tests alone matters, split the scripts.
 - Node 18 ships npm 10.2.3, which fails the install step. The README says
