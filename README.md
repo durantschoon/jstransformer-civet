@@ -78,9 +78,12 @@ a `:civet` template there with that directory's Pug and no `filters` option,
 and asserts the output and that `jstransformer-civet` resolved inside the temp
 directory's `node_modules`. It runs as part of `npm test` (or alone with
 `node test/by-name.js`, about a second with a warm cache) and needs those two
-packages in the npm cache or network access. If you develop against a local checkout with `npm install ../jstransformer-civet`,
-note that Node resolves the peer dependency from the package's real path, so
-run `npm install` in this repo first.
+packages in the npm cache or network access, and npm >= 10.8 (Node 18's
+bundled npm 10.2.3 fails the install step; `npm install -g npm` fixes it).
+If you develop against a local checkout with
+`npm install ../jstransformer-civet`, note that Node resolves the peer
+dependency from the package's real path, so run `npm install` in this repo
+first.
 
 ## License
 

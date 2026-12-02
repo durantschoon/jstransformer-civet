@@ -27,8 +27,9 @@ State as of 2026-12-02(W). Read `AGENTS.md` first.
 ## Open questions
 - `npm test` now needs the npm cache or network (for `test/by-name.js`). If
   an offline run of the unit tests alone matters, split the scripts.
-- Node 18 ships npm 10.2.3, which fails the install step; the README could
-  say "npm >= 10.8" or `engines` could drop Node 18 (EOL April 2025).
+- Node 18 ships npm 10.2.3, which fails the install step. The README says
+  "npm >= 10.8" (decided 2026-12-02); dropping Node 18 from `engines` is
+  still open.
 - Should `inputFormats` also accept `civ`? Civet's own file extension is
   `.civet`; leave as is unless a consumer asks.
 - Source maps: Civet can return `{ code, sourceMap }` when `sourceMap` is set.
