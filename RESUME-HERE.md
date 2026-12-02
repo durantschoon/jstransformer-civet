@@ -14,29 +14,29 @@ State as of 2026-12-02(W). Read `AGENTS.md` first.
   (run 46933690972); Node 18 passes because the workflow upgrades npm to 10.x.
 - GitHub repo `durantschoon/jstransformer-civet` created 2026-12-02 and made
   **public** the same day; `main` is pushed and CI is green.
-- Publish attempt 2026-12-02: `npm publish --access public` was refused with
-  403 "Two-factor authentication ... is required". npm is logged in on this
-  Mac as `durantschoon`; the tarball (4 files, 0.1.0) is correct. Nothing is
-  on the registry yet (`npm view jstransformer-civet` is a 404).
+- **Published 0.1.0 to npm on 2026-12-02** (`npm publish --access public
+  --auth-type=web`, after enabling 2FA on the account). npm staged it behind a
+  `0.0.0-stage` stub for about a minute, then 0.1.0 became `latest`. Verified:
+  4 files, shasum 6fc95b88..., and a fresh consumer `npm install
+  jstransformer-civet @danielx/civet pug` renders a `:civet` block by name.
 
 ## Next, in order; each needs Durant's go-ahead where marked
-1. **Publish 0.1.0 to npm** (Durant, needs 2FA in the browser):
-   `npm publish --access public --auth-type=web`, or `--otp=<code>`. Enable
-   2FA on the npm account first if it is off. Then verify with
-   `npm view jstransformer-civet version` and an install in a scratch dir.
-2. **Ask Civet to list it** under integrations in its README
+1. **Ask Civet to list it** under integrations in its README
    (https://github.com/DanielXMoore/Civet), next to the Gulp and Jest entries.
    A one-paragraph PR. Optional later: offer transfer to the `jstransformers`
    GitHub organisation.
 
 ## Consumers
-- Another of Durant's repos wants this package. Until it is on npm:
-  `npm install --save-dev github:durantschoon/jstransformer-civet#9b2d394 @danielx/civet`
-  (run in THAT repo, not here; running it here makes the package depend on
-  itself, which happened once on 2026-12-02 and was reverted). After the
-  publish, switch it to `npm install --save-dev jstransformer-civet @danielx/civet`.
+- Another of Durant's repos wants this package:
+  `npm install --save-dev jstransformer-civet @danielx/civet` (run in THAT
+  repo, not here; running an install of this package here makes it depend on
+  itself, which happened once on 2026-12-02 and was reverted).
 
 ## Open questions
+- No `v0.1.0` git tag yet; `git tag -a v0.1.0 7a3d55a`-ish on the published
+  tree (the publish ran from `0c4694f`) and push it, if Durant wants tags.
+- The `0.0.0-stage` stub npm created is still listed under versions. Leave
+  it, or `npm deprecate jstransformer-civet@0.0.0-stage "npm staging stub"`.
 - `actions/checkout` and `actions/setup-node` were bumped to `@v5` (Node 24
   runtime) right after stage 02 because the v4 run warned that Node 20 is
   deprecated. If the next CI run is red for that reason, revert to `@v4`.
