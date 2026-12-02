@@ -11,7 +11,7 @@ Read `AGENTS.md` at the repo root before any stage. Its rules bind every stage.
 
 | Gate | Command | Baseline |
 |------|---------|----------|
-| Full test suite | `npm test` | 7 assertions, about 0.5 s on Node 26.13.1 / npm 11.20.0 |
+| Full test suite | `npm test` | 11 assertions, about 1.3 s on Node 26.13.1 / npm 11.20.0 with a warm npm cache (stage 01; was 7 assertions, 0.5 s before it) |
 | Package contents | `npm pack --dry-run` | exactly `LICENSE`, `README.md`, `index.js`, `package.json` |
 
 There is no static check, no linter and no build step, by design (see

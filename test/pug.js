@@ -3,8 +3,8 @@
 // A `:civet` block inside a Pug template. Pug normally finds the filter by
 // requiring `jstransformer-civet` from its own location, which a package
 // cannot do to itself from inside its repo, so this test hands Pug the same
-// render function through the `filters` option. Resolution by name was
-// verified separately in a consumer directory (see README, "Testing").
+// render function through the `filters` option. Resolution by name is
+// covered by test/by-name.js, which packs and installs the package first.
 
 const assert = require('node:assert/strict');
 const pug = require('pug');

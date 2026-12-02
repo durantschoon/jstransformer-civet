@@ -3,29 +3,32 @@
 State as of 2026-12-02(W). Read `AGENTS.md` first.
 
 ## Done
-- Package, tests (7 assertions passing), README, MIT licence, first commit.
+- Package, tests (11 assertions passing), README, MIT licence, first commit.
+- Stage 01 (2026-12-02): `test/by-name.js` proves Pug resolves the filter by
+  package name from a packed tarball. Wired into `npm test` (about 0.8 s with
+  a warm npm cache). Prompt and report in `docs/stages/`. Verified on Node 26,
+  20 and 18; on Node 18 only with npm >= 10.8 (the bundled npm 10.2.3 fails
+  to resolve a transitive Babel package even online with a fresh cache).
 - `package.json` names `https://github.com/durantschoon/jstransformer-civet`
   as the repository. **That repo does not exist yet.**
 
 ## Next, in order; each needs Durant's go-ahead where marked
-1. **Close the by-name test gap.** Add `test/by-name.js`: `npm pack` this
-   package into a temp dir, `npm install` the tarball plus `pug` and
-   `@danielx/civet` there, render a template with a `:civet` block through
-   `pug.renderFile` with no `filters` option, assert the output. Wire it into
-   `npm test` only if it runs in under about 30 seconds; otherwise as
-   `npm run test:integration`.
-2. **CI (optional).** A GitHub Actions workflow running `npm test` on Node 18,
+1. **CI (optional).** A GitHub Actions workflow running `npm test` on Node 18,
    20 and 22. Only useful once the repo is on GitHub.
-3. **Create the GitHub repo and push** (Durant):
+2. **Create the GitHub repo and push** (Durant):
    `gh repo create durantschoon/jstransformer-civet --public --source . --push`.
-4. **Publish 0.1.0 to npm** (Durant): `npm publish` after `npm pack --dry-run`
+3. **Publish 0.1.0 to npm** (Durant): `npm publish` after `npm pack --dry-run`
    shows only `index.js`, `package.json`, `README.md`, `LICENSE`.
-5. **Ask Civet to list it** under integrations in its README
+4. **Ask Civet to list it** under integrations in its README
    (https://github.com/DanielXMoore/Civet), next to the Gulp and Jest entries.
    A one-paragraph PR. Optional later: offer transfer to the `jstransformers`
    GitHub organisation.
 
 ## Open questions
+- `npm test` now needs the npm cache or network (for `test/by-name.js`). If
+  an offline run of the unit tests alone matters, split the scripts.
+- Node 18 ships npm 10.2.3, which fails the install step; the README could
+  say "npm >= 10.8" or `engines` could drop Node 18 (EOL April 2025).
 - Should `inputFormats` also accept `civ`? Civet's own file extension is
   `.civet`; leave as is unless a consumer asks.
 - Source maps: Civet can return `{ code, sourceMap }` when `sourceMap` is set.
