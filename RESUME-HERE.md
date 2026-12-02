@@ -12,18 +12,29 @@ State as of 2026-12-02(W). Read `AGENTS.md` first.
 - Stage 02 (2026-12-02): `.github/workflows/test.yml` runs `npm test` and a
   package-contents check on Node 18, 20 and 22. First run green on all three
   (run 46933690972); Node 18 passes because the workflow upgrades npm to 10.x.
-- GitHub repo `durantschoon/jstransformer-civet` created **private** on
-  2026-12-02 and `main` pushed. `package.json` already names it.
+- GitHub repo `durantschoon/jstransformer-civet` created 2026-12-02 and made
+  **public** the same day; `main` is pushed and CI is green.
+- Publish attempt 2026-12-02: `npm publish --access public` was refused with
+  403 "Two-factor authentication ... is required". npm is logged in on this
+  Mac as `durantschoon`; the tarball (4 files, 0.1.0) is correct. Nothing is
+  on the registry yet (`npm view jstransformer-civet` is a 404).
 
 ## Next, in order; each needs Durant's go-ahead where marked
-1. **Make the repo public** (Durant): `gh repo edit --visibility public`.
-   Do this before publishing, since the npm page links to the repo.
-2. **Publish 0.1.0 to npm** (Durant): `npm publish` after `npm pack --dry-run`
-   shows only `index.js`, `package.json`, `README.md`, `LICENSE`.
-3. **Ask Civet to list it** under integrations in its README
+1. **Publish 0.1.0 to npm** (Durant, needs 2FA in the browser):
+   `npm publish --access public --auth-type=web`, or `--otp=<code>`. Enable
+   2FA on the npm account first if it is off. Then verify with
+   `npm view jstransformer-civet version` and an install in a scratch dir.
+2. **Ask Civet to list it** under integrations in its README
    (https://github.com/DanielXMoore/Civet), next to the Gulp and Jest entries.
    A one-paragraph PR. Optional later: offer transfer to the `jstransformers`
    GitHub organisation.
+
+## Consumers
+- Another of Durant's repos wants this package. Until it is on npm:
+  `npm install --save-dev github:durantschoon/jstransformer-civet#9b2d394 @danielx/civet`
+  (run in THAT repo, not here; running it here makes the package depend on
+  itself, which happened once on 2026-12-02 and was reverted). After the
+  publish, switch it to `npm install --save-dev jstransformer-civet @danielx/civet`.
 
 ## Open questions
 - `actions/checkout` and `actions/setup-node` were bumped to `@v5` (Node 24
