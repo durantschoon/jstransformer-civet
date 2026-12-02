@@ -1,0 +1,36 @@
+{
+  "name": "jstransformer-civet",
+  "version": "0.1.0",
+  "description": "Transform Civet to JavaScript or TypeScript. A jstransformer, so it also works as the Pug :civet filter.",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "node test/transformer.js && node test/pug.js"
+  },
+  "keywords": [
+    "jstransformer",
+    "civet",
+    "pug",
+    "filter",
+    "typescript"
+  ],
+  "author": "Durant Schoon",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/durantschoon/jstransformer-civet.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@danielx/civet": ">=0.11"
+  },
+  "devDependencies": {
+    "@danielx/civet": "^0.11.17",
+    "jstransformer": "^1.0.0",
+    "pug": "^3.0.4"
+  }
+}
