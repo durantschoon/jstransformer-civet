@@ -14,6 +14,8 @@ State as of 2026-12-02(W). Read `AGENTS.md` first.
   (run 46933690972); Node 18 passes because the workflow upgrades npm to 10.x.
 - GitHub repo `durantschoon/jstransformer-civet` created 2026-12-02 and made
   **public** the same day; `main` is pushed and CI is green.
+- Tagged `v0.1.0` on `0c4694f` (the tree the publish ran from) and pushed,
+  2026-12-02.
 - **Published 0.1.0 to npm on 2026-12-02** (`npm publish --access public
   --auth-type=web`, after enabling 2FA on the account). npm staged it behind a
   `0.0.0-stage` stub for about a minute, then 0.1.0 became `latest`. Verified:
@@ -33,8 +35,6 @@ State as of 2026-12-02(W). Read `AGENTS.md` first.
   itself, which happened once on 2026-12-02 and was reverted).
 
 ## Open questions
-- No `v0.1.0` git tag yet; `git tag -a v0.1.0 7a3d55a`-ish on the published
-  tree (the publish ran from `0c4694f`) and push it, if Durant wants tags.
 - The `0.0.0-stage` stub npm created is still listed under versions. Leave
   it, or `npm deprecate jstransformer-civet@0.0.0-stage "npm staging stub"`.
 - `actions/checkout` and `actions/setup-node` were bumped to `@v5` (Node 24
